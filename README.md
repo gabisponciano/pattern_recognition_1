@@ -75,7 +75,7 @@ Cada base tem uma pasta em `questao_2/` (`base_nao_processada/` e `base_processa
 
 O protocolo fica em `avaliacao.py` e é o mesmo para todos os classificadores. Cada classificador é avaliado em 100 rodadas independentes e estratificadas para cada divisão treino/teste. Numa mesma rodada, todos os modelos usam a mesma divisão. A semente é fixa, então as acurácias são iguais em todos os notebooks; só os tempos medidos variam entre execuções.
 
-As tabelas são gravadas em LaTeX em `resultados/latex/` e como imagem em `resultados/tabelas/`. O `OBS1.ipynb` também grava os resultados de cada rodada em CSV, que o `comparacao.ipynb` usa. A base processada é gravada em `resultados/classification_sklearn/`.
+As tabelas são gravadas em LaTeX em `resultados/latex/` e como imagem em `resultados/tabelas/`. O `OBS1.ipynb` também grava os resultados de cada rodada em CSV, que o `comparacao.ipynb` usa. Cada base grava os seus resultados em `base_nao_processada/` ou `base_processada/` dentro dessas pastas.
 
 ## Como executar
 
@@ -93,4 +93,4 @@ Ordem de execução:
 
 ## Uso de inteligência artificial
 
-O código e este README foram feitos com auxílio de inteligência artificial, usando o Claude Code (Anthropic).
+As análises e interpretações dos resultados, presentes nos notebooks, foram feitas por mim. A inteligência artificial foi usada na estruturação do texto, além de auxiliar no código e neste README, usando o Claude Code (Anthropic).

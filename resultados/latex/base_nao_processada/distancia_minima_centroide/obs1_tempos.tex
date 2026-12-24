@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\caption{Tempos de treinamento e teste por rodada (DMC, base original). Em negrito, o melhor valor de cada coluna (maior acurácia; menor desvio-padrão e tempo).}
+\label{tab:base-nao-processada-distancia-minima-centroide-obs1-tempos}
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{treino (ms)} & \multicolumn{2}{c}{teste (ms)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+treino/teste & média & desvio & média & desvio \\
+\midrule
+20/80 & \textbf{1.1023} & 0.2930 & 0.7866 & 0.3008 \\
+30/70 & 1.4009 & 0.2613 & 0.8291 & 0.1396 \\
+50/50 & 1.2729 & \textbf{0.2186} & \textbf{0.6437} & \textbf{0.1077} \\
+70/30 & 1.6213 & 0.3769 & 3.4814 & 0.6378 \\
+80/20 & 1.4809 & 0.2251 & 2.6892 & 0.2338 \\
+\bottomrule
+\end{tabular}
+\end{table}
