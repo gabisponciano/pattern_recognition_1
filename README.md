@@ -37,28 +37,45 @@ Feito em `data_process.ipynb`, que gera `sensor_readings_4_processed.csv`. O res
 - Os atributos foram normalizados com z-score (média 0, desvio-padrão 1).
 - Outliers e leituras saturadas em 5,0 m foram mantidos, porque são medições reais.
 
-## Estrutura
+## Organização do código
 
 ```
-data_analysis.ipynb          análise descritiva da base original
-data_process.ipynb           pré-processamento e análise da base processada
-avaliacao.py                 protocolo de avaliação comum a todos os classificadores
-classification/              classificadores em numpy, base original
-classification_processed/    classificadores em numpy, base processada
-classification_sklearn/      classificadores em scikit-learn, base processada
-classification_sklearn_raw/  classificadores em scikit-learn, base original
-comparacao.ipynb             comparação entre todos os classificadores
-resultados/                  resultados por rodada, gerados pelos notebooks
+Questão 1.ipynb                  Questão 1: análise estatística descritiva da base
+data_process.ipynb               pré-processamento (gera a base processada)
+avaliacao.py                     protocolo de avaliação comum a todos os classificadores
+questao_2/
+    base_nao_processada/         Questão 2 com a base original (sem pré-processamento)
+        OBS1.ipynb, OBS2_3.ipynb, OBS4.ipynb
+    base_processada/             Questão 2 com a base processada (sem duplicatas, z-score)
+        OBS1.ipynb, OBS2_3.ipynb, OBS4.ipynb
+comparacao.ipynb                 comparação entre todos os classificadores e as duas bases
+resultados/                      resultados gerados pelos notebooks (CSV, LaTeX e imagens)
 wall+following+robot+navigation+data/   arquivos da base
 ```
 
-Cada pasta de classificação tem um notebook por classificador:
+### Questão 1
+
+`Questão 1.ipynb` responde aos itens (i) a (v) do enunciado: classes e instâncias por classe, média, variância, assimetria e curtose por classe, histogramas, scatterplot map e matriz de correlação.
+
+### Questão 2
+
+Os classificadores são implementados com scikit-learn:
 - 1-NN com distância de Minkowski (m ∈ {1/2, 2/3, 1, 3/2, 2, 5/2})
 - distância mínima ao centroide (média e distância euclidiana)
-- distância mínima ao centroide, versão robusta (mediana e distância de Manhattan)
+- distância mínima ao centroide, versão robusta a outliers (mediana e distância de Manhattan)
 - máxima correlação (cosseno entre a amostra e o centroide da classe)
 
-Cada classificador é avaliado em 100 rodadas estratificadas para cada divisão treino/teste (20/80, 30/70, 50/50, 70/30 e 80/20). Os notebooks registram os tempos de treino e de teste, as estatísticas de acurácia, as matrizes de confusão da melhor e da pior rodada e o desempenho por classe, e terminam com um resumo dos resultados.
+Cada base tem uma pasta em `questao_2/` (`base_nao_processada/` e `base_processada/`) com um notebook por observação do enunciado; as OBS 2 e 3 ficam juntas. Cada notebook roda os quatro classificadores e apresenta só o que aquela observação pede:
+
+| Notebook | Conteúdo |
+|---|---|
+| `OBS1.ipynb` | tempos de treinamento e de teste |
+| `OBS2_3.ipynb` | estatísticas da acurácia em 100 rodadas para cada divisão treino/teste (20/80, 30/70, 50/50, 70/30 e 80/20), com gráfico, e matrizes de confusão da melhor e da pior rodada |
+| `OBS4.ipynb` | desempenho por classe |
+
+O protocolo fica em `avaliacao.py` e é o mesmo para todos os classificadores. Cada classificador é avaliado em 100 rodadas independentes e estratificadas para cada divisão treino/teste. Numa mesma rodada, todos os modelos usam a mesma divisão. A semente é fixa, então as acurácias são iguais em todos os notebooks; só os tempos medidos variam entre execuções.
+
+As tabelas são gravadas em LaTeX em `resultados/latex/` e como imagem em `resultados/tabelas/`. O `OBS1.ipynb` também grava os resultados de cada rodada em CSV, que o `comparacao.ipynb` usa. A base processada é gravada em `resultados/classification_sklearn/`.
 
 ## Como executar
 
@@ -70,5 +87,10 @@ uv sync
 
 Ordem de execução:
 1. `data_process.ipynb`, que gera a base processada. Só é necessário para os notebooks que usam essa base.
-2. Os notebooks de classificação. Cada um salva seus resultados em `resultados/`.
-3. `comparacao.ipynb`.
+2. `Questão 1.ipynb`.
+3. Os notebooks `questao_2/<base>/OBS*.ipynb` de cada base. Cada um leva cerca de 4 minutos, quase todos no 1-NN.
+4. `comparacao.ipynb`, depois dos `OBS1.ipynb`.
+
+## Uso de inteligência artificial
+
+O código e este README foram feitos com auxílio de inteligência artificial, usando o Claude Code (Anthropic).
